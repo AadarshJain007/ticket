@@ -9,7 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Space+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/scene1.css">
+<link rel="stylesheet" href="css/scene2.css">
+<link rel="stylesheet" href="css/scene3.css">
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -45,7 +49,42 @@
    <p class="sub" id="u2">Beyond the last star, there is another sky. Keep moving.</p>
   </div>
  </section>
- <section class="sc" id="s3" aria-label="Scene 03 — The Heroes"></section>
+ <section class="sc" id="s3" aria-label="Scene 03 — The Heroes">
+  <div id="track">
+   <article class="hp" style="--c:#e62429">
+    <div class="aw"><div class="art a0" aria-hidden="true"></div></div>
+    <div class="ht"><span class="no">01 / 06</span><h3>IRON<em>MAN</em></h3><small>TONY STARK</small><p>A genius in a suit of gold and fire. He built the future out of scrap, then had to live inside it.</p></div>
+   </article>
+   <article class="hp" style="--c:#2a5fe0">
+    <div class="aw"><div class="art a1" aria-hidden="true"></div></div>
+    <div class="ht"><span class="no">02 / 06</span><h3>CAPTAIN<em>AMERICA</em></h3><small>STEVE ROGERS</small><p>A shield, a promise, and a refusal to step back. The soldier who never stopped being a man.</p></div>
+   </article>
+   <article class="hp" style="--c:#7fc4ff">
+    <div class="aw"><div class="art a2" aria-hidden="true"></div></div>
+    <div class="ht"><span class="no">03 / 06</span><h3>THOR</h3><small>GOD OF THUNDER</small><p>A storm with a crown. When the sky breaks open, he is the reason.</p></div>
+   </article>
+   <article class="hp" style="--c:#36d35a">
+    <div class="aw"><div class="art a3" aria-hidden="true"></div></div>
+    <div class="ht"><span class="no">04 / 06</span><h3>HULK</h3><small>BRUCE BANNER</small><p>Rage given a body. Behind it, the gentlest scientist in the room.</p></div>
+   </article>
+   <article class="hp" style="--c:#ff3b3b">
+    <div class="aw"><div class="art a4" aria-hidden="true"></div></div>
+    <div class="ht"><span class="no">05 / 06</span><h3>BLACK<em>WIDOW</em></h3><small>NATASHA ROMANOFF</small><p>No powers, no armor. She rewrote her red ledger one mission at a time.</p></div>
+   </article>
+   <article class="hp" style="--c:#a56bff">
+    <div class="aw"><div class="art a5" aria-hidden="true"></div></div>
+    <div class="ht"><span class="no">06 / 06</span><h3>HAWKEYE</h3><small>CLINT BARTON</small><p>One bow, never a miss. The heart of the team stays human on purpose.</p></div>
+   </article>
+  </div>
+  <nav class="hsel" id="hsel" aria-label="Heroes">
+   <button type="button" class="on" title="IRON MAN">01</button>
+   <button type="button" title="CAPTAIN AMERICA">02</button>
+   <button type="button" title="THOR">03</button>
+   <button type="button" title="HULK">04</button>
+   <button type="button" title="BLACK WIDOW">05</button>
+   <button type="button" title="HAWKEYE">06</button>
+  </nav>
+ </section>
  <section class="sc" id="s4" aria-label="Scene 04 — The Infinity Saga"></section>
  <section class="sc" id="s5" aria-label="Scene 05 — The Multiverse"></section>
  <section class="sc" id="s6" aria-label="Scene 06 — The Legacy"></section>
@@ -55,6 +94,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="script.js"></script>
+<script src="js/core.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scene1.js"></script>
+<script src="js/scene2.js"></script>
+<script src="js/scene3.js"></script>
 </body>
 </html>

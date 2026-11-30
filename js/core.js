@@ -1,0 +1,108 @@
+(function () {
+ const $ = (s, c = document) => c.querySelector(s);
+ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+ const NAMES = [
+  "THE OPENING",
+  "THE UNIVERSE",
+  "THE HEROES",
+  "THE INFINITY SAGA",
+  "THE MULTIVERSE",
+  "THE LEGACY",
+  "THE FINAL MOMENT"
+ ];
+
+ const GLOWS = [
+  "#e6242922",
+  "#3a5fe022",
+  "#f1b32c1a",
+  "#f1b32c22",
+  "#8a3cff2a",
+  "#e6242922",
+  "#00000000"
+ ];
+
+ const secs = $$(".sc");
+ const topOf = (e) => {
+  const p = e.parentElement;
+  const o = p && p.classList.contains("pin-spacer") ? p : e;
+  return o.getBoundingClientRect().top + scrollY;
+ };
+ const go = (y) => scrollTo({ top: y, behavior: "smooth" });
+
+ const dots = $("#dots");
+ NAMES.forEach((n, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Scene 0" + (i + 1) + " — " + n);
+  b.innerHTML = "<span>" + n + "</span><b></b>";
+  b.onclick = () => go(topOf(secs[i]));
+  dots.appendChild(b);
+ });
+
+ $("#logo").onclick = (e) => {
+  e.preventDefault();
+  go(0);
+ };
+
+ const S = { fade: 0, speed: 0.15, dens: 1, boost: 0, mx: 0, my: 0 };
+ const cg = $("#cg");
+ const pointerHooks = [];
+ const sceneHooks = [];
+ let curScene = -1;
+
+ function syncScene(idx) {
+  if (idx === curScene) return;
+  curScene = idx;
+  $("#cn").textContent = "0" + (idx + 1);
+  $("#cl").textContent = NAMES[idx];
+  $$("button", dots).forEach((b, i) => b.classList.toggle("on", i === idx));
+  cg.style.background = "radial-gradient(circle," + GLOWS[idx] + ",transparent 65%)";
+  sceneHooks.forEach((fn) => fn(idx));
+ }
+
+ syncScene(0);
+
+ if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  const qx = gsap.quickTo(cg, "x", { duration: 0.8 });
+  const qy = gsap.quickTo(cg, "y", { duration: 0.8 });
+
+  addEventListener("pointermove", (e) => {
+   if (e.pointerType === "touch") return;
+   qx(e.clientX);
+   qy(e.clientY);
+   S.mx = (e.clientX / innerWidth) * 2 - 1;
+   S.my = (e.clientY / innerHeight) * 2 - 1;
+   pointerHooks.forEach((fn) => fn(S.mx, S.my));
+  });
+
+  ScrollTrigger.create({
+   onUpdate: (s) => {
+    S.boost = gsap.utils.clamp(-3, 3, s.getVelocity() / 800);
+    const mx = document.documentElement.scrollHeight - innerHeight;
+    gsap.set("#bar", { scaleX: mx > 0 ? scrollY / mx : 0 });
+    let a = 0;
+    secs.forEach((e, i) => {
+     if (topOf(e) <= scrollY + innerHeight * 0.5) a = i;
+    });
+    syncScene(a);
+   }
+  });
+
+  addEventListener("load", () => ScrollTrigger.refresh());
+ }
+
+ window.BTU = {
+  $,
+  $$,
+  S,
+  go,
+  topOf,
+  D: Math.min(devicePixelRatio || 1, 2),
+  onPointer: (fn) => pointerHooks.push(fn),
+  onScene: (fn) => sceneHooks.push(fn)
+ };
+})();

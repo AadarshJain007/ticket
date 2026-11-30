@@ -1,0 +1,153 @@
+.hd {
+ position: fixed;
+ top: env(safe-area-inset-top, 0px);
+ left: 0;
+ right: 0;
+ z-index: 60;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 20px 4vw;
+ font-family: var(--m);
+ font-size: 11px;
+ letter-spacing: .3em;
+ mix-blend-mode: difference;
+}
+
+.hd button,
+.hd a {
+ color: #fff;
+ text-decoration: none;
+}
+
+#snd {
+ display: flex;
+ gap: 10px;
+ align-items: center;
+}
+
+#snd i {
+ width: 18px;
+ height: 10px;
+ background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 5px);
+ opacity: .35;
+ transform-origin: bottom;
+}
+
+#snd.on i {
+ opacity: 1;
+ animation: eq 1s ease-in-out infinite alternate;
+}
+
+@keyframes eq {
+ to { transform: scaleY(.3); }
+}
+
+.dots {
+ position: fixed;
+ right: 3vw;
+ top: 50%;
+ transform: translateY(-50%);
+ z-index: 60;
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ align-items: flex-end;
+}
+
+.dots button {
+ display: flex;
+ gap: 12px;
+ align-items: center;
+ font-family: var(--m);
+ font-size: 10px;
+ letter-spacing: .25em;
+ opacity: .45;
+ transition: .4s;
+}
+
+.dots button b {
+ width: 8px;
+ height: 8px;
+ border: 1px solid #fff;
+ border-radius: 50%;
+ transition: .4s;
+}
+
+.dots button span {
+ opacity: 0;
+ transform: translateX(8px);
+ transition: .4s;
+}
+
+.dots button:hover,
+.dots button.on {
+ opacity: 1;
+}
+
+.dots button:hover span {
+ opacity: 1;
+ transform: none;
+}
+
+.dots button.on b {
+ background: var(--gold);
+ border-color: var(--gold);
+ box-shadow: 0 0 12px var(--gold);
+ transform: scale(1.3);
+}
+
+.cn {
+ position: fixed;
+ left: 4vw;
+ bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+ z-index: 60;
+ font-family: var(--m);
+ font-size: 11px;
+ letter-spacing: .3em;
+ display: flex;
+ gap: 14px;
+ mix-blend-mode: difference;
+}
+
+.cn #cn {
+ color: var(--gold);
+}
+
+.bar {
+ position: fixed;
+ left: 0;
+ top: 0;
+ right: 0;
+ height: 2px;
+ z-index: 70;
+ pointer-events: none;
+}
+
+.bar i {
+ display: block;
+ height: 100%;
+ width: 100%;
+ background: linear-gradient(90deg, var(--red), var(--gold));
+ transform: scaleX(0);
+ transform-origin: left;
+}
+
+@media (max-width: 760px) {
+ .dots {
+  right: 2vw;
+  gap: 12px;
+ }
+ .dots button span {
+  display: none;
+ }
+ .hd {
+  font-size: 9px;
+ }
+ .cg {
+  display: none;
+ }
+ .cn {
+  font-size: 9px;
+ }
+}
