@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020306">
+<meta name="description" content="Beyond the Universe — An unofficial cinematic scroll experience.">
+<title>BEYOND THE UNIVERSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+<div class="cg" id="cg" aria-hidden="true"></div>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<header class="hd">
+ <a href="#" id="logo">BEYOND THE UNIVERSE</a>
+ <button type="button" id="snd" aria-label="Toggle sound" aria-pressed="false"><span id="sl">SOUND OFF</span><i></i></button>
+</header>
+
+<nav class="dots" id="dots" aria-label="Scenes"></nav>
+<div class="cn" aria-live="polite"><span id="cn">01</span><span id="cl">THE OPENING</span></div>
+
+<main id="scenes">
+ <section class="sc" id="s1" aria-label="Scene 01 — The Opening"></section>
+ <section class="sc" id="s2" aria-label="Scene 02 — The Universe"></section>
+ <section class="sc" id="s3" aria-label="Scene 03 — The Heroes"></section>
+ <section class="sc" id="s4" aria-label="Scene 04 — The Infinity Saga"></section>
+ <section class="sc" id="s5" aria-label="Scene 05 — The Multiverse"></section>
+ <section class="sc" id="s6" aria-label="Scene 06 — The Legacy"></section>
+ <section class="sc" id="s7" aria-label="Scene 07 — The Final Moment"></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
