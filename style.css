@@ -350,6 +350,52 @@ button {
  100% { transform: scaleY(1); opacity: 0; }
 }
 
+#s2 {
+ display: grid;
+ place-items: center;
+ text-align: center;
+}
+
+.neb {
+ position: absolute;
+ inset: -25%;
+ pointer-events: none;
+}
+
+.n1 {
+ background: radial-gradient(40% 35% at 30% 60%, #1b3b9a88, transparent 70%);
+}
+
+.n2 {
+ background: radial-gradient(35% 30% at 72% 38%, #6a1f9a66, transparent 70%);
+}
+
+.n3 {
+ background: radial-gradient(30% 25% at 55% 78%, #e6242955, transparent 70%);
+}
+
+.big {
+ font-family: var(--h);
+ font-weight: 400;
+ font-size: clamp(60px, 15vw, 250px);
+ line-height: .9;
+ letter-spacing: .03em;
+}
+
+.c2 {
+ position: relative;
+ padding: 0 6vw;
+}
+
+.c2 .sub {
+ font-size: clamp(17px, 2.2vw, 30px);
+ font-style: italic;
+ font-weight: 300;
+ max-width: 34ch;
+ margin: 3vh auto 0;
+ opacity: .85;
+}
+
 @media (max-width: 760px) {
  .dots {
   right: 2vw;
