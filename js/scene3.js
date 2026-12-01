@@ -1,8 +1,9 @@
 (function () {
  if (!window.gsap || !window.ScrollTrigger) return;
- const { $, $$, go, onPointer, once } = window.BTU;
+ const { $, $$, go, onPointer, cur, once } = window.BTU;
  once("scene3", () => {
   onPointer((mx, my) => {
+   if (cur() !== 2) return;
    gsap.to(".art", {
     x: mx * 18,
     y: my * 12,
@@ -43,12 +44,12 @@
   });
 
   const RV = [
-   ["circle(0% at 50% 50%)", "circle(75% at 50% 50%)"],
-   ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"],
-   ["polygon(50% 0%,50% 0%,50% 100%,50% 100%)", "polygon(0% 0%,100% 0%,100% 100%,0% 100%)"],
-   ["circle(0% at 0% 100%)", "circle(150% at 0% 100%)"],
-   ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"],
-   ["polygon(100% 0%,100% 0%,100% 100%,100% 100%)", "polygon(0% 0%,100% 0%,100% 100%,0% 100%)"]
+   ["circle(0% at 50% 50%)", "circle(110% at 50% 50%)"],
+   ["inset(-35% 135% -35% -35%)", "inset(-35% -35% -35% -35%)"],
+   ["polygon(50% -35%,50% -35%,50% 135%,50% 135%)", "polygon(-35% -35%,135% -35%,135% 135%,-35% 135%)"],
+   ["circle(0% at 0% 100%)", "circle(165% at 0% 100%)"],
+   ["inset(-35% -35% 135% -35%)", "inset(-35% -35% -35% -35%)"],
+   ["polygon(135% -35%,135% -35%,135% 135%,135% 135%)", "polygon(-35% -35%,135% -35%,135% 135%,-35% 135%)"]
   ];
 
   $$(".hp").forEach((p, i) => {

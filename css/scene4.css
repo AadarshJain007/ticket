@@ -28,7 +28,7 @@
 
 .s4-lab {
  position: absolute;
- top: 8.5vh;
+ top: 6.5vh;
 }
 
 .gw {
@@ -111,9 +111,9 @@
 
 #g3 {
  display: block;
- width: min(44vmin, 360px);
+ width: min(40vmin, 340px);
  aspect-ratio: 1;
- margin: -6vmin;
+ margin: -2vmin;
 }
 
 #gem.d3 .gem {
@@ -229,4 +229,11 @@
 .dk.act span {
  display: block;
  color: var(--c);
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .rays,
+ .rg {
+  animation: none;
+ }
 }

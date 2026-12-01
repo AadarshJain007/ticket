@@ -20,7 +20,6 @@
  height: 100%;
  background: radial-gradient(closest-side, #e6242966, #7a0a1033 45%, transparent 75%);
  opacity: 0;
- filter: blur(20px);
 }
 
 #h1w {
@@ -101,4 +100,11 @@
  0% { transform: scaleY(0); }
  50% { transform: scaleY(1); }
  100% { transform: scaleY(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .scr i {
+  animation: none;
+  opacity: .5;
+ }
 }

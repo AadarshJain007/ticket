@@ -1,12 +1,14 @@
 (function () {
  if (!window.gsap || !window.ScrollTrigger) return;
- const { $, $$, once } = window.BTU;
+ const { $, $$, reduced, once } = window.BTU;
  once("scene5", () => {
   const s5 = $("#s5");
   gsap.set(".po", { xPercent: -50, yPercent: -50 });
-  const spins = $$(".po").map((p, i) =>
-   gsap.to(p, { rotation: i % 2 ? -360 : 360, duration: 18 + i * 8, repeat: -1, ease: "none", paused: true })
-  );
+  const spins = reduced
+   ? []
+   : $$(".po").map((p, i) =>
+      gsap.to(p, { rotation: i % 2 ? -360 : 360, duration: 18 + i * 8, repeat: -1, ease: "none", paused: true })
+     );
 
   function setActive(active) {
    s5.classList.toggle("active", active);

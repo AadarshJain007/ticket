@@ -1,6 +1,6 @@
 (function () {
  if (!window.gsap || !window.ScrollTrigger) return;
- const { $, $$, go, S, D, once } = window.BTU;
+ const { $, $$, go, S, D, reduced, low, once } = window.BTU;
  once("scene4", () => {
 
  const ST = [
@@ -39,8 +39,8 @@
  try {
   if (window.THREE) {
    const cvs = $("#g3");
-   const R = new THREE.WebGLRenderer({ canvas: cvs, alpha: true, antialias: true });
-   R.setPixelRatio(D);
+   const R = new THREE.WebGLRenderer({ canvas: cvs, alpha: true, antialias: !low, powerPreference: "high-performance" });
+   R.setPixelRatio(low ? 1 : D);
    const sc = new THREE.Scene();
    const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
    cam.position.z = 6.2;
@@ -89,20 +89,21 @@
    syncSize = () => {
     const w = cvs.clientWidth;
     if (!w) return;
-    const pr = Math.min(devicePixelRatio || 1, 2);
+    const pr = low ? 1 : Math.min(devicePixelRatio || 1, 2);
     R.setPixelRatio(pr);
     R.setSize(w, w, false);
    };
-   addEventListener("resize", syncSize);
+   addEventListener("resize", syncSize, { passive: true });
    renderGem = () => {
     if (!cvs.clientWidth) return;
-    if (cvs.width !== cvs.clientWidth * Math.min(devicePixelRatio || 1, 2)) syncSize();
+    const pr = low ? 1 : Math.min(devicePixelRatio || 1, 2);
+    if (cvs.width !== cvs.clientWidth * pr) syncSize();
     mat.color.lerp(tgt, 0.18);
     mat.emissive.copy(mat.color);
     shm.color.copy(mat.color);
     L2.color.copy(mat.color);
     kick *= 0.92;
-    m.rotation.y += 0.012 + kick * 0.12;
+    m.rotation.y += (reduced ? 0.002 : 0.012) + kick * 0.12;
     m.rotation.x = S.my * 0.4;
     m.rotation.z = -S.mx * 0.25;
     m.scale.setScalar(1 + kick * 0.25);
@@ -121,8 +122,9 @@
  } catch (e) {}
 
  function burst(m) {
+  if (reduced) return;
   pop();
-  const n = m > 1 ? 36 : 20;
+  const n = low ? (m > 1 ? 16 : 10) : (m > 1 ? 36 : 20);
   for (let k = 0; k < n; k++) {
    const d = document.createElement("i");
    d.className = "sp";

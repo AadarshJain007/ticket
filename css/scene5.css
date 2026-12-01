@@ -48,10 +48,10 @@
  top: 50%;
  border-radius: 50%;
  aspect-ratio: 1;
+ will-change: transform;
  background: conic-gradient(var(--pur), var(--elec), var(--red), var(--pur));
  -webkit-mask: radial-gradient(circle, transparent 63%, #000 65% 70%, transparent 72%);
  mask: radial-gradient(circle, transparent 63%, #000 65% 70%, transparent 72%);
- filter: drop-shadow(0 0 20px var(--pur));
 }
 
 .po1 {
@@ -170,4 +170,11 @@
  font-size: 11px;
  letter-spacing: .5em;
  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .glitch::before,
+ .glitch::after {
+  animation: none;
+ }
 }

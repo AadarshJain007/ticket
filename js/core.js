@@ -26,12 +26,14 @@
  ];
 
  const secs = $$(".sc");
+ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const low = matchMedia("(pointer: coarse)").matches || innerWidth <= 760 || (navigator.hardwareConcurrency || 8) <= 4;
  const topOf = (e) => {
   const p = e.parentElement;
   const o = p && p.classList.contains("pin-spacer") ? p : e;
   return o.getBoundingClientRect().top + scrollY;
  };
- const go = (y) => scrollTo({ top: y, behavior: "smooth" });
+ const go = (y) => scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
 
  const dots = $("#dots");
  dots.replaceChildren();
@@ -79,14 +81,18 @@
   const qx = gsap.quickTo(cg, "x", { duration: 0.8 });
   const qy = gsap.quickTo(cg, "y", { duration: 0.8 });
 
-  addEventListener("pointermove", (e) => {
-   if (e.pointerType === "touch") return;
-   qx(e.clientX);
-   qy(e.clientY);
-   S.mx = (e.clientX / innerWidth) * 2 - 1;
-   S.my = (e.clientY / innerHeight) * 2 - 1;
-   pointerHooks.forEach((fn) => fn(S.mx, S.my));
-  });
+  addEventListener(
+   "pointermove",
+   (e) => {
+    if (e.pointerType === "touch") return;
+    qx(e.clientX);
+    qy(e.clientY);
+    S.mx = (e.clientX / innerWidth) * 2 - 1;
+    S.my = (e.clientY / innerHeight) * 2 - 1;
+    pointerHooks.forEach((fn) => fn(S.mx, S.my));
+   },
+   { passive: true }
+  );
 
   ScrollTrigger.create({
    start: 0,
@@ -104,7 +110,7 @@
    }
   });
 
-  addEventListener("load", () => ScrollTrigger.refresh());
+  addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
  }
 
  const modules = {};
@@ -115,6 +121,9 @@
   S,
   go,
   topOf,
+  reduced,
+  low,
+  cur: () => curScene,
   D: Math.min(devicePixelRatio || 1, 2),
   onPointer: (fn) => pointerHooks.push(fn),
   onScene: (fn) => sceneHooks.push(fn),
