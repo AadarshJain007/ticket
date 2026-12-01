@@ -1,6 +1,7 @@
 (function () {
  if (!window.gsap || !window.ScrollTrigger) return;
- const { $, $$, go, S, D } = window.BTU;
+ const { $, $$, go, S, D, once } = window.BTU;
+ once("scene4", () => {
 
  const ST = [
   ["SPACE", "#2f8cff", "The doorway between worlds. A cube of pure blue that folds distance into nothing."],
@@ -191,4 +192,5 @@
  if (!$("#gem").classList.contains("d3")) {
   gsap.to("#gem .gem", { rotateY: 360, duration: 12, repeat: -1, ease: "none" });
  }
+ });
 })();

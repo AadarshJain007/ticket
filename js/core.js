@@ -1,4 +1,7 @@
 (function () {
+ if (window.__BTU_INIT) return;
+ window.__BTU_INIT = true;
+
  const $ = (s, c = document) => c.querySelector(s);
  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
@@ -31,6 +34,7 @@
  const go = (y) => scrollTo({ top: y, behavior: "smooth" });
 
  const dots = $("#dots");
+ dots.replaceChildren();
  NAMES.forEach((n, i) => {
   const b = document.createElement("button");
   b.type = "button";
@@ -56,7 +60,12 @@
   curScene = idx;
   $("#cn").textContent = "0" + (idx + 1);
   $("#cl").textContent = NAMES[idx];
-  $$("button", dots).forEach((b, i) => b.classList.toggle("on", i === idx));
+  $$("button", dots).forEach((b, i) => {
+   const act = i === idx;
+   b.classList.toggle("on", act);
+   if (act) b.setAttribute("aria-current", "true");
+   else b.removeAttribute("aria-current");
+  });
   cg.style.background = "radial-gradient(circle," + GLOWS[idx] + ",transparent 65%)";
   sceneHooks.forEach((fn) => fn(idx));
  }
@@ -80,6 +89,9 @@
   });
 
   ScrollTrigger.create({
+   start: 0,
+   end: "max",
+   refreshPriority: -1,
    onUpdate: (s) => {
     S.boost = gsap.utils.clamp(-3, 3, s.getVelocity() / 800);
     const mx = document.documentElement.scrollHeight - innerHeight;
@@ -95,6 +107,8 @@
   addEventListener("load", () => ScrollTrigger.refresh());
  }
 
+ const modules = {};
+
  window.BTU = {
   $,
   $$,
@@ -103,6 +117,11 @@
   topOf,
   D: Math.min(devicePixelRatio || 1, 2),
   onPointer: (fn) => pointerHooks.push(fn),
-  onScene: (fn) => sceneHooks.push(fn)
+  onScene: (fn) => sceneHooks.push(fn),
+  once: (k, fn) => {
+   if (modules[k]) return;
+   modules[k] = true;
+   fn();
+  }
  };
 })();
