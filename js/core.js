@@ -94,18 +94,27 @@
    { passive: true }
   );
 
+  let secTops = secs.map(topOf);
+  let halfH = innerHeight * 0.5;
+  const cacheLayout = () => {
+   secTops = secs.map(topOf);
+   halfH = innerHeight * 0.5;
+  };
+  ScrollTrigger.addEventListener("refresh", cacheLayout);
+  const setBar = gsap.quickSetter("#bar", "scaleX");
+
   ScrollTrigger.create({
    start: 0,
    end: "max",
    refreshPriority: -1,
    onUpdate: (s) => {
     S.boost = gsap.utils.clamp(-3, 3, s.getVelocity() / 800);
-    const mx = document.documentElement.scrollHeight - innerHeight;
-    gsap.set("#bar", { scaleX: mx > 0 ? scrollY / mx : 0 });
+    setBar(s.progress);
+    const y = scrollY + halfH;
     let a = 0;
-    secs.forEach((e, i) => {
-     if (topOf(e) <= scrollY + innerHeight * 0.5) a = i;
-    });
+    for (let i = 0; i < secTops.length; i++) {
+     if (secTops[i] <= y) a = i;
+    }
     syncScene(a);
    }
   });
