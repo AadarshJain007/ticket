@@ -23,6 +23,8 @@
    .to(".fin", { y: "-32vh", scale: 0.5, duration: 1 }, 5)
    .fromTo("#cred", { y: "100vh" }, { y: "-105%", duration: 4, ease: "none" }, 5.2)
    .to(".fin", { opacity: 0, duration: 0.8 }, 8.6)
+   .to(".dark", { opacity: 0.96, duration: 0.8 }, 8.8)
+   .fromTo("#doom", { opacity: 0, y: 20 }, { opacity: 1, y: 0, pointerEvents: "auto", duration: 0.8 }, 8.9)
    .to("#again", { opacity: 1, pointerEvents: "auto", duration: 0.4 }, 9.2);
 
   $("#again").onclick = () => go(0);
