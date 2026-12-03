@@ -24,4 +24,10 @@ You can simply open `index.html` in your browser or start a local server:
 python -m http.server 8000
 ```
 
-An unofficial Marvel fan project. Marvel and all related characters and names belong to their respective owners.
+## AI usage
+
+AI tools were used to help visualize concepts and scene ideas during planning.
+
+## Disclaimer
+
+This is an unofficial, fan-based project created purely for creative exploration. It is not affiliated with, endorsed by, or connected to Marvel Studios, The Walt Disney Company, or any official movie or series production or producer. All related characters, names, and trademarks belong to their respective owners.
