@@ -1,16 +1,18 @@
 # Beyond the Universe
 
-A scroll-driven MCU fan site built from scratch with plain HTML, CSS, and vanilla JavaScript (using GSAP ScrollTrigger and Three.js). No React, no build tools, and no external images or audio files.
+The idea behind this project was to celebrate Marvel in a way that feels more like experiencing a movie than visiting a normal website. I wanted to bring the excitement of the MCU to the screen through cinematic scrolling, animations, transitions, and references to iconic characters and moments, so visitors feel like they're actually part of the Marvel universe while exploring the story.
 
-Everything runs across seven pinned scroll chapters: an opening starfield that reacts to how fast you scroll, a horizontal hero showcase with artwork drawn purely in CSS, a Three.js Infinity Stone section where you can switch between all six stones, multiverse timeline fractures, a legacy timeline, and closing credits with a replay button. There's also an optional Web Audio synth soundtrack toggle in the header, and a post-credits teaser at the very end linking to [The Doom Files](https://dooom-gamma.vercel.app/).
+Everything is built from scratch with plain HTML, CSS, and vanilla JavaScript (using GSAP ScrollTrigger and Three.js), with no frameworks and no external images or audio files. It runs across seven pinned scroll chapters: a velocity-reactive starfield opening, a horizontal hero showcase with character art made entirely in CSS, an interactive 3D Infinity Stone selector with particle bursts, multiverse timeline fractures, a legacy timeline, and closing credits with a replay button. There's also a synthesized Web Audio soundtrack toggle in the header, plus a small Doctor Doom teaser at the very end linking to [The Doom Files](https://dooom-gamma.vercel.app/).
 
 ## Files
 
-The project is split into `index.html`, per-scene stylesheets under `css/`, and per-scene scripts under `js/` (alongside `core.js` for navigation/scroll state, `stars.js` for the canvas background, and `audio.js` for the synth).
+- `index.html` for the seven scenes and navigation
+- `css/` for base styling, navigation chrome, and each scene
+- `js/` for scroll/navigation logic, the starfield canvas, Web Audio synth, and scene animations
 
 ## Running it
 
-Just open `index.html` in a browser, or run a quick local server if you prefer:
+Open `index.html` in any browser, or run a local server:
 
 ```bash
 python -m http.server 8000
