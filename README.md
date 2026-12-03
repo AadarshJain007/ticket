@@ -1,21 +1,27 @@
 # Beyond the Universe
 
-The idea behind this project was to celebrate Marvel in a way that feels more like experiencing a movie than visiting a normal website. I wanted to bring the excitement of the MCU to the screen through cinematic scrolling, animations, transitions, and references to iconic characters and moments, so visitors feel like they're actually part of the Marvel universe while exploring the story.
+The idea behind this project was to celebrate Marvel in a way that feels more like experiencing a movie than just visiting a website. I wanted to bring that MCU feeling to the screen with cinematic scrolling, animations, transitions and references to iconic characters and moments. Basically, I wanted people to feel like they're stepping into the Marvel universe while exploring the website.
 
-Everything is built from scratch with plain HTML, CSS, and vanilla JavaScript (using GSAP ScrollTrigger and Three.js), with no frameworks and no external images or audio files. It runs across seven pinned scroll chapters: a velocity-reactive starfield opening, a horizontal hero showcase with character art made entirely in CSS, an interactive 3D Infinity Stone selector with particle bursts, multiverse timeline fractures, a legacy timeline, and closing credits with a replay button. There's also a synthesized Web Audio soundtrack toggle in the header, plus a small Doctor Doom teaser at the very end linking to [The Doom Files](https://dooom-gamma.vercel.app/).
+## How I built it
 
-## Files
+I built everything from scratch using plain HTML, CSS and vanilla JavaScript, with GSAP ScrollTrigger and Three.js for the animations and 3D elements. No frameworks and no external image or audio files.
 
-- `index.html` for the seven scenes and navigation
-- `css/` for base styling, navigation chrome, and each scene
-- `js/` for scroll/navigation logic, the starfield canvas, Web Audio synth, and scene animations
+The experience is divided into seven scroll-based chapters. It starts with a starfield that reacts to scrolling speed, followed by a horizontal showcase of heroes with CSS-made character art. There's also an interactive 3D Infinity Stone selector with particle effects, multiverse timeline fractures, a legacy timeline and closing credits with a replay option.
 
-## Running it
+I also added a Web Audio soundtrack that visitors can turn on or off from the header. And just when the experience seems to end, there's a small Doctor Doom teaser that leads to [The Doom Files](https://dooom-gamma.vercel.app/).
 
-Open `index.html` in any browser, or run a local server:
+## Project structure
+
+- `index.html` – Main structure containing all seven scenes and navigation.
+- `css/` – Styling for the base layout, navigation and individual scenes.
+- `js/` – Scroll logic, starfield canvas, audio synthesis and scene animations.
+
+## Running locally
+
+You can simply open `index.html` in your browser or start a local server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Unofficial fan project. Marvel and all related names and characters belong to their respective owners.
+An unofficial Marvel fan project. Marvel and all related characters and names belong to their respective owners.
