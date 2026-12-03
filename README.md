@@ -26,7 +26,7 @@ python -m http.server 8000
 
 ## AI usage
 
-AI tools were used to help visualize concepts and scene ideas during planning.
+AI tools were used to help visualize concepts and scene ideas during planning, as well as to write this README.
 
 ## Disclaimer
 
